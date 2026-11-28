@@ -6,11 +6,10 @@ using namespace std;
 
 int main(){
 
-    int k;
-    string nom;
-    int e;
-    int n;
-    if(!(cin>>nom>>k)) return 0;
+    int k=0;
+    string mot;
+    int n=0;
+    if(!(cin>>mot>>k)) return 0;
     vector<string> intouchables(k);
     for (int i=0; i<k; i++)
         cin>>intouchables[i];
