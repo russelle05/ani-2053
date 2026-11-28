@@ -41,12 +41,12 @@ int main(){
             cin>>partie;
             if(touche =="INTACT" && 
                 find(intouchables.begin(), intouchables.end(), partie) != intouchables.end()) {
-                touche = "REVOIR" + partie;
+                touche = "REVOIR " + partie;
 
         }
      }
 
-     int e;
+     int e=0;
         cin >> e;
         string filet = (e == 0) ? "FILET_D_ABORD" : "FILET_EXISTANT";
 
