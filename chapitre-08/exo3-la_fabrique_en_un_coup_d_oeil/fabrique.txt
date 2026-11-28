@@ -1,0 +1,14 @@
+Recherche : la commande utilisee est " Get-ChildItem -path "include" -Recurse -File| Select-String -Pattern "NkOpenGLRenderer2D" . apres execution de cette commande dans le trminale j'ai obtenue 5 fichiers dans lesquelles on retrouve NkOpenGLRenderer2D "
+
+
+Hors de son dossier :include\NKCanvas\Renderer\Core\NkIRenderer2D.h:15: il s'agit d'un commentaire
+include\NKCanvas\Renderer\Core\NkRenderer2D.h:19:il s'agit d'un commentaire 
+include\NKCanvas\Renderer\Resources\NkTextureBackend.h:22: il s'agit d'un commentaire
+include\NKCanvas\Renderer\Resources\NkTextureBackend.h:24: il s'agit d'un commentaire
+include\NKCanvas\Renderer\Resources\NkTextureBackend.h:25: il s'agit d'un commentaire
+include\NKCanvas\Renderer\Resources\NkTextureBackend.h:26: il s'agit d'un commentaire
+include\NKCanvas\Renderer\Resources\NkTextureBackend.h:27: il s'agit d'un commentaire
+include\NKCanvas\Renderer\Resources\NkTextureBackend.h:28: il s'agit d'un commentaire
+include\NKGui\Core\NkGuiDrawListRaster.h:35: il s'agit d'un commentaire
+
+Conclusion : cela dit donc de la fabrique que  implementation du dorsal d'openGL se trouve dans son dossier et ce ne sont que les commentaire qui se retrouvent dans d'autres dossiers

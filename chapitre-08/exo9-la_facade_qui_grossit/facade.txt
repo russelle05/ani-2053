@@ -1,0 +1,56 @@
+Publiques: 
+void Draw(const NkDrawable &drawable, const NkRenderStates &states = NkRenderStates::Default()), 
+void Draw(const NkVertexArray &va, const NkRenderStates &states = NkRenderStates::Default());
+NkVec2f MapPixelToCoords(NkVec2i pixel) const = 0;
+NkVec2i MapCoordsToPixel(NkVec2f point) const = 0;
+NkIRenderer2D *GetRenderer() noexcept = 0;
+const NkIRenderer2D *GetRenderer() const noexcept = 0;
+NkRenderer2D &GetRenderer2D() noexcept = 0;
+const NkRenderer2D &GetRenderer2D() const noexcept = 0;
+bool Capture(const char *path)
+virtual void Draw(const NkVertex *vertices, uint32 count, NkPrimitiveType primitive, const NkRenderStates &states = NkRenderStates::Default()) = 0;
+void Draw(const NkIDrawable2D &drawable); 
+~NkRenderTarget() noexcept = default; 
+void Clear(const NkColor2D &color = NkColor2D::Black) = 0;
+void Display() = 0;
+void SetView(const NkView2D &view) = 0;
+GetView() const = 0;
+GetDefaultView() const = 0;
+void ResetView() ;bool IsViewCustom(); 
+void SetViewport(NkRect2i viewport) = 0;
+void SetResizePolicy(NkResizePolicy policy, NkVec2f designSize = NkVec2f{0.f, 0.f}) ;
+NkResizePolicy GetResizePolicy();
+GetDesignSize();
+GetSize();
+
+
+Utiles:
+void Draw(const NkDrawable &drawable, const NkRenderStates &states = NkRenderStates::Default())
+void Display() = 0;
+void Clear(const NkColor2D &color = NkColor2D::Black) = 0;
+GetResizePolicy();
+void Draw(const NkVertexArray &va, const NkRenderStates &states = NkRenderStates::Default());
+
+
+Les autres:
+NkVec2f MapPixelToCoords(NkVec2i pixel) const = 0;
+NkVec2i MapCoordsToPixel(NkVec2f point) const = 0;
+NkIRenderer2D *GetRenderer() noexcept = 0;
+const NkIRenderer2D *GetRenderer() const noexcept = 0;
+NkRenderer2D &GetRenderer2D() noexcept = 0;
+const NkRenderer2D &GetRenderer2D() const noexcept = 0;
+bool Capture(const char *path)
+virtual void Draw(const NkVertex *vertices, uint32 count, NkPrimitiveType primitive, const NkRenderStates &states = NkRenderStates::Default()) = 0;
+void Draw(const NkIDrawable2D &drawable); 
+virtual ~NkRenderTarget() noexcept = default; 
+void SetView(const NkView2D &view) = 0;
+NkView2D GetView() const = 0;
+NkView2D GetDefaultView() const = 0;
+void ResetView() ;bool IsViewCustom(); 
+void SetViewport(NkRect2i viewport) = 0;
+void SetResizePolicy(NkResizePolicy policy, NkVec2f designSize = NkVec2f{0.f, 0.f}) ;
+GetDesignSize();
+
+
+Le rapport:
+la facade NkRenderTarget ne tient plus du tout sa promesse initiale de simplification comme avec les trois appel enumerees dans l'enonce qui sont clear , draw, display, cette classe grossit de plus en plus car on a ajoute plusieurs autres methodes publique a l'interieur et a maintenant plusieurs autres choses a gerer.

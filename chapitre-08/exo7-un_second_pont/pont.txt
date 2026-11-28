@@ -1,0 +1,13 @@
+Le premier pont : il s'agit du fichier NkGuiCanvasBackend.h ligne 26 ses methodes sont :
+bool UploadFontGray8: s'occupe des glypes de police en format de 8 bits etendu en rgba; 
+bool Init(nkentseu::renderer::NkIRenderer2D *renderer): celui ci recoit un pointeur qui pointe vers l'interface de rendu NkIRenderer2D et fonctionne comme canal de communication avec le materiel;
+bool UploadImageRGBA: pour les images de l'interface graphique ;
+bool Init: pour initialiser le pont avec la cible
+
+Le second pont : Un adaptateur qui sert à traduire les listes de commandes de NKGui vers un fichier image sur disque sans passer par l'affichage écran. 
+
+Combien de méthodes :il y a 5 methodes publiques principales pour l'initialisation du fichier , enregistrer les polices, et la sauvegarde sur le disque
+
+Les données : les pixels rgba qui ne sont pas sur l'ecran, une structure pour encoder les images et enregistrer au format png et jpg
+
+Dans le kit : il n'existe aucun autre pont 

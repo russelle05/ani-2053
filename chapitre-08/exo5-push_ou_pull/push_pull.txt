@@ -1,0 +1,10 @@
+Situations :
+Le joueur maintient la flèche droite: il s'agit du modele pull parcequ'il faut deplacer le joueur de la maniere la plus fluide et pour cela il faut savoir si la  touche est maintenu appuyee. nous retrouvons cela dans bool IsKeyPressed dans le fichier NkEventState.h: 463
+Il appuie sur Échap: il s'agit du modele push. ici le joueur le joueur veut declancher une action precise et le fait d'appuyer sur la touche echappe provoque un evenement a l'instant et ne dure pas.cela est utiliser dans void OnKeyPress retrouvee dans le fichier NkEventState.h: 498
+On veut la position de la souris: il s'agit du modele pull parce que il faut connaitre les coordonnees de la position de la souris a chaque instant pour pouvoir effectuer une action comme tirer etc. utilisee dans la classe retrouvee a l'interieur du fichier NkMouseEvent.h : 247
+Un fichier est déposé sur la fenêtre: il s'agit du modele push car c'est une action instantannee car l'on depose le fichier sur la fenetre juste en relachant le clic de la souris. cela est utilisee dans la class NkDropFileEvent du fichier NkDropEvent.h : 373
+La fenêtre est redimensionnée: il s'agit du modele push . car cet evenement permet de redimensionner immediatement l'interface. utilisee dans bool OnResize du fichier NkRenderWindow.h: 167
+Le joueur double-clique: il s'agit du modele push. ici , le joueur double clique pour effectuer une action precise et instantannnee.avec NK_MOUSE_DOUBLE_CLICK dans le fichier NkEvent.h: 237
+
+
+Les deux bogues : si l'on utilise le modele de push pour maintenir la fleche droite dans le cas du deplacement du joueur, alors l'action de se deplacer ne sera pas fluide car le joueur vas s'arreter a chaque instant a cause du delai de repetition du clavier il ne s'agirait plus d'une action continue ce qui peut etre considerer comme un bogue; pour le deuxieme bogue nous prenons le cas d'appuyer sur le bouton echape du clavier si nous utilisons le modele de pull pour l'effectuer , l'action se produiras plusieurs fois en quelques milliseconde (il s'agit des secondes dans lesquelles le doit est appuyer )

@@ -1,0 +1,11 @@
+{
+	"folders": [
+		{
+			"path": "../.."
+		},
+		{
+			"path": "../../../../Downloads/NKCanvas-1.0.0-windows-x86_64-msys2-libstdcxx-statique/NKCanvas"
+		}
+	],
+	"settings": {}
+}

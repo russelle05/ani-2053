@@ -1,0 +1,5 @@
+l'endroit: reperer dans le fichier NKGuiCanvasBackend.h: 305 un switch pour les modes de melange : il repete une correspondance entre une enumeration de haut niveau nkgui::NKGuiBlend et une autre de bas niveau renderer::NKBlendMode. si l'on souhaite modifier cela par d'autres mode de fusion, c'est que l'on devra encore modifier le fichier NKGuiCanvasBackend.h. cela demontre l'absence de strategie d'encapsulation.
+
+le motif: au lieu de mettre un switch procedurale au milieu de cette boucle, on peut a la place mettre une strategie de conversion en table de correspondance, ou utiliser l'encapsulation dans cette enumeration.
+
+cout: si l'on utilise un tableau de correspondance static, cela sera tres faible . bien qu'il s'agisse d el'absence d'un motif, notons que si le fichier ne subit pas de modification futur, alors et que l'on introduit qu'a meme le motif, le fichier ne sera plus tres lisible sans indirection et le code ne sera plus tres simple a lire. et si on oubli un element dans le tableau de correspondance, cela provoquerait une boucle indefini.
