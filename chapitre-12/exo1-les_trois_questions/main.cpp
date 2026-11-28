@@ -55,7 +55,7 @@ int main(){
         if (lieu == "FICHIER_PUR") ++purs;
         if (touche != "INTACT") ++A_REVOIR;
         if (filet == "FILET_D_ABORD") ++FILETS_A_POSER;
-        if (touche == "INTACT" && filet == "FILET_EXISTANT") prets.push_back(nom);
+        if (touche == "INTACT" && filet == "FILET_EXISTANT"){ prets.push_back(nom);}
     }
 
     cout << "PURS " << purs << "\n";
@@ -65,7 +65,7 @@ int main(){
     if (prets.empty()) {
         cout << " AUCUN";
     } else {
-        for (const string& p : prets) cout << " " << p;
+        for (const string& p : prets) {cout << " " << p;}
     }
     cout << "\n";
 
