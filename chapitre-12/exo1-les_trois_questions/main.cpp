@@ -35,7 +35,7 @@ int main(){
         string lieu = glue ? "GLUE" :(decouper ? "DECOUPER" : "FICHIER_PUR");
         int t;
         cin>> t;
-        string touche = "INSTACT";
+        string touche = "INTACT";
         for (int j=0 ; j<t; ++j){
             string partie;
             cin>>partie;
