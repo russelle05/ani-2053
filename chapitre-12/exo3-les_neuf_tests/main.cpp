@@ -5,15 +5,16 @@
 
 using namespace std;
 
-int temps_ecoule = 0, I = 60;
-bool change = false;
+int temps_ecoule, I, d;
+bool change;
 string f;
 
 bool a(string s) { return f.find(s) != string::npos; }
 void reset(int v) { I = v; temps_ecoule = 0; change = false; }
 void Touch() { change = true; if (a("DEPUIS_MODIF")) temps_ecoule = 0; }
 
-bool Tick(int d) {
+bool Tick(int x) {
+    d = x;
     if (a("ZERO_IGNORE") && d <= 0) return false;
     if (d > 0 || (a("NEGATIF_COMPTE") && d < 0)) temps_ecoule += d;
     return (a("SANS_SALETE") || change) && (a("STRICT") ? temps_ecoule > I : temps_ecoule >= I);
@@ -31,20 +32,20 @@ string Secours(string doc) {
     return doc + ".auto";
 }
 
-bool ticks(int k, int d) {
-    for (int i = 0; i < k; i++) if (Tick(d)) return true;
+bool ticks(int k, int x) {
+    for (int i = 0; i < k; i++) if (Tick(x)) return true;
     return false;
 }
 
 int main() {
-    string ligne, nom, mot;
+    string ligne, nom;
     int det = 0, non_det = 0;
     vector<string> mort;
 
     while (getline(cin, ligne)) {
         if (ligne.empty()) continue;
         istringstream iss(ligne);
-        if (!(iss >> nom >> mot)) continue;
+        if (!(iss >> nom)) continue;
         getline(iss, f);
 
         vector<int> e;
@@ -58,18 +59,17 @@ int main() {
         if (s.rfind(doc, 0) != 0) e.push_back(8);
         if (Secours("").empty()) e.push_back(9);
 
-        cout << nom;
-        if (e.empty()) cout << " PASSE\n";
-        else { cout << " ECHOUE"; for (int x : e) cout << " " << x; cout << "\n"; }
+        cout << nom << (e.empty() ? " PASSE" : " ECHOUE");
+        for (int x : e) cout << " " << x;
+        cout << "\n";
 
-        if (f.find("AUCUN") == string::npos && f.find_first_not_of(" \t") != string::npos) {
+        if (!a("AUCUN")) {
             if (e.empty()) { non_det++; mort.push_back(nom); }
             else det++;
         }
     }
 
-    cout << "DETECTES " << det << "\nNON_DETECTES " << non_det << "\nANGLE_MORT";
-    if (mort.empty()) cout << " AUCUN";
+    cout << "DETECTES " << det << "\nNON_DETECTES " << non_det << "\nANGLE_MORT" << (mort.empty() ? " AUCUN" : "");
     for (string n : mort) cout << " " << n;
     cout << "\n";
 }
