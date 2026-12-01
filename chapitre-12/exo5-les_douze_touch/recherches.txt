@@ -1,0 +1,91 @@
+commit : 6fb634fc  
+Les appels : grep -n "AddItem" main.cpp
+624:            board.AddItem(world, w, h, NkString(path));
+666:            board.AddItem(world, clip.width, clip.height, NkString());   grep -n "MoveSelected" main.cpp
+693:            board.MoveSelected({dx / view.zoom, dy / view.zoom});   grep -n "MirrorSelected" main.cpp
+1243:                                   board.MirrorSelected(true);
+1246:                                   board.MirrorSelected(false);   grep -n "RemoveSelected" main.cpp
+698:            board.RemoveSelected(removed);    grep -n "RaiseActive" main.cpp   
+731:            const int32 other = board.RaiseActive(up);   grep -n "Pack" main.cpp       
+192:                    int32 packFrame = -1;  ///< NK_AGENT_PACK=n : Pack à la frame n
+1270:                                   // « Pack » : rangement compact (sélection ≥ 2, sinon tout).
+1271:                                   board.Pack(16.0f);
+1332:                   board.Pack(16.0f);
+1395:                           if (nkgui::Button(gui, "Pack (Ctrl+P)")) {
+1396:                                   board.Pack(16.0f);
+1522:                                           {"Pack (rangement)", "Ctrl+P"},    {"Crayon", "D"},
+1579:                           if (nkgui::Button(gui, "Pack  (Ctrl+P)")) {
+1580:                                   board.Pack(16.0f);    grep -n "BeginStroke" main.cpp
+1100:                                   board.BeginStroke(penR, penG, penB, penWidthPx / view.zoom, w);    grep -n "AppendStrokePoint" main.cpp
+1195:                                           board.AppendStrokePoint(view.PixelToWorld({px, py}, vp), 2.0f / view.zoom);    grep -n "UndoStroke" main.cpp       
+1430:                                   board.UndoStroke();    grep -n "ClearStrokes" main.cpp
+1434:                                   board.ClearStrokes();    grep -n -E "it\.scale|it\.rotationDeg|it\.opacity|mirrorX|mirrorY" main.cpp
+1117:                                                           grabScale = it.scale;
+1130:                                                           grabRotDeg = it.rotationDeg;
+1214:                                                   it.scale = s;
+1229:                                                   it.rotationDeg = rot;
+1441:                                   if (nkgui::SliderFloat(gui, "Opacite", it.opacity, 0.05f, 1.0f))
+1443:                                   if (nkgui::Checkbox(gui, "Miroir X (X)", it.mirrorX))
+1445:                                   if (nkgui::Checkbox(gui, "Miroir Y (Y)", it.mirrorY))
+1648:                                   if (nkgui::SliderFloat(gui, "Opacite", it.opacity, 0.05f, 1.0f))
+1650:                                   if (nkgui::Checkbox(gui, "Miroir X (X)", it.mirrorX))
+1652:                                   if (nkgui::Checkbox(gui, "Miroir Y (Y)", it.mirrorY))
+1731:                   sp.SetRotation(math::NkAngle(it.rotationDeg)); // NkAngle : l'unite est dans le type
+1732:                   sp.SetScale({it.scale * view.zoom, it.scale * view.zoom});
+1733:                   sp.SetFlipX(it.mirrorX);
+1734:                   sp.SetFlipY(it.mirrorY);
+1736:                   sp.SetColor(NkColor2D{255, 255, 255, (uint8)(it.opacity * 255.0f + 0.5f)});
+
+
+Ce que le fichier garde : grep -n "NkRefSerialize" main.cpp
+897:            nkref::NkRefSerialize(out, board, imgs.Data(), view, darkTheme, showGrid);    grep -n "out" main.cpp           
+11://   - clic = sélection (Ctrl = ajouter), glisser = déplacer la sélection,
+24:// tableau de NkTexture* ALIGNÉ SUR LES INDEX — toute opération qui réordonne
+81:     bool NkNextCapturePath(const char *prefix, char *out, int32 cap) {
+84:                     std::snprintf(out, (size_t)cap, "captures/%s_%03d.png", prefix, (int)i);
+85:                     if (!NkFile::Exists(out))
+340:    // Toutes les couleurs de l'app (canevas, grille, en-tête, sélection) dans
+747:    constexpr float32 kBtnW = 40.0f;   // largeur d'un bouton (− □ ×)
+818:    // par NKGui : pas de WantCaptureMouse global, c'est l'app qui route).
+849:            NkVector<nk_uint8> out;
+853:                            out.PushBack((nk_uint8)s[k]);
+854:                    out.PushBack('\n');
+856:            NkFile::WriteAllBytes("nkref_recents.txt", out);
+889:            NkVector<uint8> out;
+897:            nkref::NkRefSerialize(out, board, imgs.Data(), view, darkTheme, showGrid);
+899:            bytes.Resize(out.Size());
+900:            for (usize i = 0; i < out.Size(); ++i)
+901:                    bytes[i] = out[i];
+910:            std::printf("[NkRef] planche enregistree -> %s (%u octets)\n", path.CStr(), (unsigned)out.Size());
+1062:                                   // pas de barre de menus, tout vit ici). Recalé pour ne pas
+1076:                                   panelOpen = !panelOpen; // l'onglet du tiroir a priorité sur tout
+1086:                                   // L'en-tête escamotable : boutons − □ ×, sinon déplacement natif.
+1104:                                   // 1) Les poignées de l'item actif ont priorité sur tout.
+1270:                                   // « Pack » : rangement compact (sélection ≥ 2, sinon tout).
+1277:                                   titleCooldown = 0; // reflète l'état dans le titre tout de suite
+1406:                                   // colorées viendront quand NKGui saura teinter un bouton.
+1481:                                   // ne naît que quand ses outils existent).
+1612:                                           // déborderait) — le bouton ouvre le chemin complet.
+1813:           // ── L'en-tête escamotable (par-dessus tout) ─────────────────────────
+1830:                   // Boutons − □ × : survol surligné, glyphes en primitives.       
+
+L'etoile : grep -n "boardDirty = true" main.cpp
+627:            boardDirty = true;
+669:            boardDirty = true;
+706:                    boardDirty = true;
+739:                    boardDirty = true;
+1173:                                   boardDirty = true;
+1244:                                   boardDirty = true;
+1247:                                   boardDirty = true;
+1272:                                   boardDirty = true;
+1333:                   boardDirty = true;
+1397:                                   boardDirty = true;
+1431:                                   boardDirty = true;
+1435:                                   boardDirty = true;
+1442:                                           boardDirty = true;
+1444:                                           boardDirty = true;
+1446:                                           boardDirty = true;
+1581:                                   boardDirty = true;
+1649:                                           boardDirty = true;
+1651:                                           boardDirty = true;
+1653:                                           boardDirty = true;
