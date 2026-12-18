@@ -1,0 +1,12 @@
+commit : 590c84c0
+Les modules composes : Applications/NkEchecs/src/Echecs/NkEchecsBanc.cpp:14:#include "Echecs/NkEchecsBanc.h"
+Applications/NkEchecs/src/Echecs/NkEchecsBanc.cpp:15:#include "Echecs/NkEchecsEcran.h"
+Applications/NkEchecs/src/Echecs/NkEchecsBanc.cpp:16:#include "Echecs/NkEchecsRegles.h"
+Applications/NkEchecs/src/Echecs/NkEchecsBanc.cpp:17:#include "NKContainers/String/NkString.h"
+Applications/NkEchecs/src/Echecs/NkEchecsBanc.cpp:18:#include "NKLogger/NkLog.h"
+Applications/NkEchecs/src/Echecs/NkEchecsBanc.h:6:#include "NKCore/NkTypes.h"
+Applications/NkEchecs/src/Echecs/NkEchecsEcran.cpp:11:#include "Echecs/NkEchecsEcran.h"
+La commande : git grep -n "include" Applications/NkEchecs/src
+Ce que j'ai compare : 
+NkEchecs reecrit : NkEchecsEcran.cpp:26
+Mon verdict : 
